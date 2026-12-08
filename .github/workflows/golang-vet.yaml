@@ -1,0 +1,49 @@
+name: Go Vet
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: "Directory containing the Go module"
+        required: false
+        type: string
+        default: "."
+      go_version:
+        description: "Go version to use (e.g. stable, 1.23.x)"
+        required: false
+        type: string
+        default: "stable"
+      packages:
+        description: "Package pattern to vet (e.g. ./..., ./cmd/...)"
+        required: false
+        type: string
+        default: "./..."
+      runs_on:
+        description: "Runner OS to use"
+        required: false
+        type: string
+        default: "ubuntu-latest"
+
+jobs:
+  vet:
+    runs-on: ${{ inputs.runs_on }}
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: ${{ inputs.working_directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ inputs.go_version }}
+
+      - name: Vet
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: go vet $PACKAGES

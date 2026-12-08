@@ -403,6 +403,31 @@ jobs:
 
 ---
 
+### `golang-vet.yaml`
+
+Runs `go vet` to report suspicious constructs in a Go module.
+
+**Inputs**
+
+| Name                | Required | Default         | Description                                       |
+| ------------------- | -------- | --------------- | ------------------------------------------------- |
+| `working_directory` | no       | `.`             | Directory containing the Go module                |
+| `go_version`        | no       | `stable`        | Go version to use (e.g. `stable`, `1.23.x`)       |
+| `packages`          | no       | `./...`         | Package pattern to vet (e.g. `./...`, `./cmd/...`) |
+| `runs_on`           | no       | `ubuntu-latest` | Runner OS to use                                  |
+
+**Example**
+
+```yaml
+jobs:
+  vet:
+    uses: hankeln/github-actions/.github/workflows/golang-vet.yaml@main
+    with:
+      working_directory: src
+```
+
+---
+
 ## Full release pipeline example
 
 Chain `semantic-release` and `helm-release` so that the Helm chart is only published when a new version is actually created.
