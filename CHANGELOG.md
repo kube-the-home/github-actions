@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.8](https://github.com/kube-the-home/github-actions/compare/v1.6.7...v1.6.8) (2026-12-08)
+
+
+### Bug Fixes
+
+* adding go vet workflow ([b0f8e4d](https://github.com/kube-the-home/github-actions/commit/b0f8e4d6bab41bcc0e8b6a307852e13bd1436db5))
+* **deps:** update actions/setup-node action to v7.2.0 ([5bb7180](https://github.com/kube-the-home/github-actions/commit/5bb7180db5b700faf7f8b900ec2db68cd09156df))
+* **deps:** update zizmorcore/zizmor-action action to v0.9.2 ([b866f8c](https://github.com/kube-the-home/github-actions/commit/b866f8c168cb2f1dbcd699bea5571131f03ded49))
+
 ## [1.6.7](https://github.com/kube-the-home/github-actions/compare/v1.6.6...v1.6.7) (2026-11-24)
 
 
